@@ -38,6 +38,7 @@ body {
 
 body[data-palette="lilac"] { --border: rgba(224, 197, 251, .24); --accent: #e0c5fb; --mist: #c6b2e9; --ink: 110, 76, 168; }
 body[data-palette="peach"] { --border: rgba(255, 206, 175, .25); --accent: #ffceaf; --mist: #e8b8a9; --ink: 159, 83, 65; }
+body[data-palette="turquoise"] { --border: rgba(152, 239, 227, .25); --accent: #a9f5e8; --mist: #a6cfc9; --ink: 36, 139, 132; }
 
 .card {
   position: relative;
@@ -108,6 +109,7 @@ canvas:active { cursor: grabbing; }
 kbd { font: inherit; }
 .tools {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
   gap: 9px;
@@ -168,11 +170,13 @@ canvas:focus-visible { outline-offset: -2px; }
 .swatch[data-color="rose"] { --swatch: linear-gradient(135deg, #ffe2ec, #b45e8b); }
 .swatch[data-color="lilac"] { --swatch: linear-gradient(135deg, #ece2ff, #9070ca); }
 .swatch[data-color="peach"] { --swatch: linear-gradient(135deg, #ffe1be, #d27b65); }
+.swatch[data-color="turquoise"] { --swatch: linear-gradient(135deg, #bcfff1, #239b9b); }
 .swatch[aria-pressed="true"]::before { outline: 1px solid var(--accent); outline-offset: 4px; }
 .swatch:hover { background-color: rgba(var(--ink), .19); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (pointer: coarse) { .keys { display: none; } }
+@media (max-width: 420px) { .tools { justify-content: center; } }
 @media (max-width: 350px) {
   body { padding: 9px; }
   .card { padding-inline: 12px; }

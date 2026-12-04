@@ -8,7 +8,7 @@ An interactive bouquet of lilies drawn from thousands of moving points of light.
 
 - Drag with a mouse or finger to rotate. With the bouquet focused, the arrow keys rotate it and **Home** resets the view.
 - Use the play button or press **Space** to pause or resume motion.
-- Toggle **Trails** or switch between the Rose, Lilac, and Peach palettes.
+- Toggle **Trails** or switch between the Rose, Lilac, Peach, and Turquoise palettes.
 
 Motion starts paused when your device requests reduced motion. Browsers without WebGL display a still image of the bouquet.
 
