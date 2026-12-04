@@ -1,34 +1,51 @@
-# Flowers for you
+# Flowers for You
 
-An interactive bouquet of lilies drawn from thousands of moving points of light. The scene is generated in JavaScript and rendered with WebGL.
+An interactive digital bouquet of lilies drawn from thousands of moving points of light. Built with HTML, CSS, and JavaScript, with procedural geometry rendered in WebGL.
 
-[Open the live bouquet](https://flowers-for-you-lilies.vercel.app/)
+**[Open the live bouquet](https://flowers-for-you-lilies.vercel.app/)**
+
+![Three pink and lavender lilies drawn as points of light and tied with a bow](assets/bouquet-poster.webp)
 
 ## Controls
 
-- Drag with a mouse or finger to rotate. With the bouquet focused, the arrow keys rotate it and **Home** resets the view.
-- Use the play button or press **Space** to pause or resume motion.
-- Toggle **Trails** or switch between the Rose, Lilac, Peach, and Turquoise palettes.
+| Action | Control |
+| --- | --- |
+| Rotate the bouquet | Drag with a mouse or finger. Use the arrow keys when the bouquet is focused. |
+| Reset the view | Double-click the bouquet or press **Home** while it is focused. |
+| Pause or resume motion | Select **Pause / Play** or press **Space**. |
+| Toggle light streaks | Select **Trails**. |
+| Change the palette | Select Rose, Lilac, Peach, or Turquoise. |
 
-Motion starts paused when your device requests reduced motion. Browsers without WebGL display a still image of the bouquet.
+The bouquet starts paused when your device requests reduced motion. A still image appears when WebGL is unavailable.
 
-## Run locally
+## Local development
 
-Serve the repository root with any static web server. With Python 3 installed, run:
+Clone the repository and serve it with Python 3 or any static web server.
 
 ```sh
-python3 -m http.server 3000
+git clone https://github.com/harisankar-work/bouquet.git
+cd bouquet
+python3 -m http.server 3000 --bind 127.0.0.1
 ```
 
-Open [http://localhost:3000](http://localhost:3000). The site uses plain HTML, CSS, and JavaScript with no dependencies to install.
+Open the local preview in your browser. [http://localhost:3000](http://localhost:3000)
 
-## Project files
+## Project structure
 
-- `index.html` and `card.css` define the card and its layout.
-- `card.js` handles input, animation state, and the still-image fallback.
-- `bouquet-art.js` generates the bouquet and draws it with WebGL.
-- `assets/` contains the fallback image, Instrument Serif fonts, and the [font license](assets/OFL.txt).
+| Path | Purpose |
+| --- | --- |
+| `index.html` | Card markup, controls, and page metadata |
+| `card.css` | Responsive layout and palette styling |
+| `card.js` | Input handling, animation state, and still-image fallback |
+| `bouquet-art.js` | Procedural flower geometry, palette colors, and WebGL shaders |
+| `assets/` | The fallback image and self-hosted fonts |
+| `vercel.json` | Static deployment configuration |
 
-To host a copy on Vercel, import the repository as a static project with the **Other** framework preset. Serve the repository root without a build command.
+## Deployment
 
-Inspired by [Kenzamn’s Lily study](https://github.com/Kenzamn/lily).
+Import this repository into Vercel with the **Other** framework preset. Serve the repository root and leave the build command empty. The same files work on any static host.
+
+## Credits
+
+- Generative artwork inspired by Kenzamn’s Lily study. [Original project](https://github.com/Kenzamn/lily)
+- Typography uses Instrument Serif under the SIL Open Font License. [Font license](assets/OFL.txt)
