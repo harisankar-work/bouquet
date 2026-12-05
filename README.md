@@ -16,7 +16,7 @@ An interactive digital flower card with lily, tulip, and peony bouquets drawn fr
 | Reset the view | Double-click the bouquet or press **Home** while it is focused. |
 | Pause or resume motion | Select **Pause / Play** or press **Space**. |
 | Toggle light streaks | Select **Trails**. |
-| Change the palette | Select Rose, Lilac, Peach, or Turquoise. |
+| Change the palette | Select Rose, Lilac, Peach, Turquoise, or Blue. |
 
 The bouquet starts paused when your device requests reduced motion. A still image appears when WebGL is unavailable.
 

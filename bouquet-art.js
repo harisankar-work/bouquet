@@ -9,6 +9,8 @@ const bouquetPalettes = {
     "#d17089", "#ffcad1", "#bd5e57", "#ffcfaf", "#ffc299", "#8f433c"],
   turquoise: ["#32c3ba", "#b8fff1", "#e4f6a6", "#81aa99", "#ffe7a6", "#8de7dc",
     "#3e8fbe", "#bceeff", "#258b83", "#a2f2d4", "#91eadf", "#277778"],
+  blue: ["#4678dc", "#bedfff", "#d7f4fb", "#789f98", "#ffdda0", "#abc8ff",
+    "#5b94ed", "#e2f1ff", "#3555b0", "#99beff", "#a9c9ff", "#384a94"],
 };
 
 const turn = 2 * Math.PI;
