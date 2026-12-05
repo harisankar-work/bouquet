@@ -1,24 +1,34 @@
 # Flowers for You
 
-An interactive digital flower card with lily, tulip, and peony bouquets drawn from thousands of moving points of light. Built with HTML, CSS, and JavaScript, with procedural geometry rendered in WebGL.
+A shareable flower card that draws animated bouquets from thousands of points of light. The card runs in the browser with HTML, CSS, JavaScript, and WebGL.
 
 **[Open the live bouquet](https://flowers-for-you-lilies.vercel.app/)**
 
-![Three pink and lavender lilies drawn as points of light and tied with a bow](assets/bouquet-poster.webp)
+![Preview showing Rose lilies, Turquoise tulips, and Blue peonies](docs/bouquet-preview.png)
+
+## Arrangements and palettes
+
+| Bouquet | Design |
+| --- | --- |
+| **Lilies** | Open, star-shaped blooms with prominent stamens |
+| **Tulips** | Upright, cup-shaped blooms on long stems |
+| **Peonies** | Rounded blooms with overlapping layers of petals |
+
+Each arrangement is available in **Rose**, **Lilac**, **Peach**, **Turquoise**, and **Blue**. Switching flowers returns to the starting view and keeps your palette, motion setting, and trails setting.
 
 ## Controls
 
 | Action | Control |
 | --- | --- |
-| Change flowers | Select **Lilies**, **Tulips**, or **Peonies**. |
+| Change flowers | Select an arrangement below the bouquet. |
 | Rotate the bouquet | Drag with a mouse or finger. Use the arrow keys when the bouquet is focused. |
 | Zoom | Scroll over the bouquet, pinch with two fingers, or press **+** or **−** when the bouquet is focused. |
 | Reset the view | Double-click the bouquet or press **Home** while it is focused. |
-| Pause or resume motion | Select **Pause / Play** or press **Space**. |
+| Pause or resume motion | Select **Pause / Play** or press **Space** with the bouquet focused. |
 | Toggle light streaks | Select **Trails**. |
-| Change the palette | Select Rose, Lilac, Peach, Turquoise, or Blue. |
+| Change the palette | Select a color swatch. |
 
-The bouquet starts paused when your device requests reduced motion. A still image appears when WebGL is unavailable.
+The bouquet starts paused when your device requests reduced motion. A still image appears when WebGL is unavailable. Rotation, zoom, and palette changes work while motion is paused.
 
 ## Local development
 
@@ -36,11 +46,12 @@ Open the local preview in your browser. [http://localhost:3000](http://localhost
 
 | Path | Purpose |
 | --- | --- |
-| `index.html` | Card markup, controls, and page metadata |
+| `index.html` | Card markup, heading, footer message, controls, and page metadata |
 | `card.css` | Responsive layout and palette styling |
 | `card.js` | Input handling, animation state, and still-image fallback |
 | `bouquet-art.js` | Procedural flower geometry, palette colors, and WebGL shaders |
 | `assets/` | The fallback image and self-hosted fonts |
+| `docs/bouquet-preview.png` | Preview of all three arrangements captured from the card |
 | `vercel.json` | Static deployment configuration |
 
 ## Deployment
