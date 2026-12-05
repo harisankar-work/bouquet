@@ -189,7 +189,11 @@ canvas:focus-visible { outline-offset: -2px; }
   .mouse-zoom { display: none; }
   .touch-zoom { display: inline; }
 }
-@media (max-width: 420px) { .tools { justify-content: center; } }
+@media (max-width: 420px) {
+  .view-options { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .hint { text-align: center; }
+  .tools { justify-content: center; }
+}
 @media (max-width: 350px) {
   body { padding: 9px; }
   .card { padding-inline: 12px; }

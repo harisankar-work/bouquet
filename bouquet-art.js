@@ -168,6 +168,67 @@ function makeScene(arrangement = "lilies") {
     }
   }
 
+  function peony(center, axis, size, rotation, material) {
+    const frame = basis(center, axis);
+    const rings = [
+      { petals: 10, reach: 1, rise: .24, grains: 1340 },
+      { petals: 9, reach: .82, rise: .37, grains: 1250 },
+      { petals: 9, reach: .64, rise: .47, grains: 1140 },
+      { petals: 8, reach: .46, rise: .55, grains: 1020 },
+      { petals: 6, reach: .31, rise: .60, grains: 900 },
+    ];
+
+    for (const [layer, { petals, reach, rise, grains }] of rings.entries()) {
+      for (let i = 0; i < petals; i++) {
+        const angle = rotation + (i + .52 * layer) * turn / petals + range(-.11, .11);
+        const sin = Math.sin(angle);
+        const cos = Math.cos(angle);
+        const length = size * reach * range(.89, 1.1);
+        const curl = range(-.24, .25);
+        const phase = range(0, turn);
+
+        function position(t, side) {
+          const fan = Math.sin(t * 2.02) ** .67;
+          const radius = .07 * size + length * (t - .19 * side ** 2 * t * fan);
+          const lateral = length * (.43 * fan * side + curl * t ** 2);
+          const wave = .047 * Math.sin(5.6 * side + phase) + .022 * Math.sin(10 * side - phase);
+          const height = size * (rise * t ** 1.18 + .106 * side ** 2 * fan + wave * t ** 3);
+          return frame(radius * cos - lateral * sin, radius * sin + lateral * cos, height);
+        }
+
+        for (let sample = 0; sample < grains; sample++) {
+          const t = range(.008, .997);
+          const side = range(-1, 1);
+          if (random() > .4 + .6 * Math.sin(t * 2.02)) continue;
+          const p = position(t, side);
+          const direction = subtract(position(t + .002, side), p);
+          const width = subtract(position(t, side + .002), p);
+          const normal = unit(cross(direction, width));
+          const rim = smooth(.76, 1, t);
+          const lip = .76 * rim + .24 * smooth(.62, 1, Math.abs(side));
+          const fold = .12 * Math.cos(19 * side + t * 3 + phase) ** 6;
+          const lightFacing = Math.max(0, dot(normal, light));
+          const shade = (.38 + .45 * lightFacing + .15 * t + .19 * rim + fold) * range(.72, 1.22);
+          put(points, p, [lip, 0], shade, range(.56, 1.19), material);
+        }
+
+        for (let mark = 0; mark < 12; mark++) {
+          const side = mark / 6 - 1;
+          put(strands, position(.987, side), [.85, 0], .57, 1, material);
+          put(strands, position(.992, side + .11), [.9, 0], .48, 1, material);
+        }
+      }
+    }
+
+    for (let i = 0; i < 650; i++) {
+      const angle = range(0, turn);
+      const radius = size * .13 * Math.sqrt(random());
+      const height = size * range(.38, .49);
+      const p = frame(radius * Math.cos(angle), radius * Math.sin(angle), height);
+      put(points, p, [.8, 0], range(.58, 1.12), range(.62, 1.11), 2);
+    }
+  }
+
   function stem(start, handleA, handleB, end, thickness) {
     for (let i = 0; i < 3100; i++) {
       const t = random();
@@ -286,9 +347,32 @@ function makeScene(arrangement = "lilies") {
     leaf([.16, -1.66, .17], [-.70, -.62, .26], .16, .16);
   }
 
+  function addPeonies(root) {
+    const blooms = [
+      { center: [.39, .75, -.10], axis: [.15, .27, 1], size: 1.18, rotation: .25, material: 0 },
+      { center: [-.91, -.16, .19], axis: [-.36, .27, 1], size: .85, rotation: .57, material: 4 },
+      { center: [.98, -.53, .16], axis: [.34, .12, 1], size: .65, rotation: .11, material: 5 },
+    ];
+    for (const { center, axis, size, rotation, material } of blooms) {
+      stem(root, [.20, -1.41, -.22], [center[0] * .64, center[1] - .57, -.19], center, .036);
+      peony(center, axis, size, rotation, material);
+    }
+
+    const tip = [-.63, 1.14, -.27];
+    stem(root, [.07, -.96, -.28], [-.38, .57, -.29], tip, .028);
+    bud(tip, [-.32, .87, .31], .68);
+    leaf([.13, -1.50, -.12], [-1.46, -1.13, .06], .23, .19);
+    leaf([.19, -1.33, -.23], [1.62, -1.16, -.04], .21, .18);
+    leaf([.28, -.58, -.23], [1.53, .16, -.31], .17, -.18);
+    leaf([-.35, -.18, -.25], [-1.55, .44, -.29], .15, .13);
+  }
+
   const root = [.13, -2.23, -.18];
-  if (arrangement === "tulips") addTulips(root);
-  else addLilies(root);
+  switch (arrangement) {
+    case "peonies": addPeonies(root); break;
+    case "tulips": addTulips(root); break;
+    default: addLilies(root);
+  }
   addRibbon([.23, -1.71, -.03]);
 
   // Loose grains and long exposure streaks float behind the botanical specimen.

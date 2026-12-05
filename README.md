@@ -1,6 +1,6 @@
 # Flowers for You
 
-An interactive digital flower card with lily and tulip bouquets drawn from thousands of moving points of light. Built with HTML, CSS, and JavaScript, with procedural geometry rendered in WebGL.
+An interactive digital flower card with lily, tulip, and peony bouquets drawn from thousands of moving points of light. Built with HTML, CSS, and JavaScript, with procedural geometry rendered in WebGL.
 
 **[Open the live bouquet](https://flowers-for-you-lilies.vercel.app/)**
 
@@ -10,7 +10,7 @@ An interactive digital flower card with lily and tulip bouquets drawn from thous
 
 | Action | Control |
 | --- | --- |
-| Change flowers | Select **Lilies** or **Tulips**. |
+| Change flowers | Select **Lilies**, **Tulips**, or **Peonies**. |
 | Rotate the bouquet | Drag with a mouse or finger. Use the arrow keys when the bouquet is focused. |
 | Zoom | Scroll over the bouquet, pinch with two fingers, or press **+** or **−** when the bouquet is focused. |
 | Reset the view | Double-click the bouquet or press **Home** while it is focused. |
