@@ -104,9 +104,11 @@ canvas { touch-action: none; cursor: grab; }
 canvas:active { cursor: grabbing; }
 
 .interaction { margin-top: 8px; padding: 0 3px; }
-.hint, .fallback { font-size: 12px; color: var(--mist); margin: 0 auto 13px; }
-.fallback { margin-top: 11px; }
-kbd { font: inherit; }
+.view-options { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.hint, .fallback { font-size: 12px; color: var(--mist); }
+.hint { margin: 0; text-align: right; }
+.fallback { margin: 11px auto 13px; }
+.touch-zoom { display: none; }
 .tools {
   display: flex;
   flex-wrap: wrap;
@@ -116,12 +118,12 @@ kbd { font: inherit; }
   padding: 9px 0 0;
   border-top: 1px solid var(--border);
 }
-.motion, .palettes { display: flex; align-items: center; gap: 6px; }
+.arrangements, .motion, .palettes { display: flex; align-items: center; gap: 6px; }
 
 button { color: inherit; font: inherit; background: transparent; cursor: pointer; touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 canvas:focus-visible { outline-offset: -2px; }
-.motion button {
+.arrangements button, .motion button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -133,8 +135,9 @@ canvas:focus-visible { outline-offset: -2px; }
   font-size: 13px;
 }
 .motion-button { min-width: 79px; color: var(--accent); }
+.arrangements button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: rgba(var(--ink), .23); }
 .trails[aria-pressed="true"] { background: rgba(var(--ink), .23); }
-.motion button:hover { border-color: var(--accent); }
+.arrangements button:hover, .motion button:hover { border-color: var(--accent); }
 
 .motion-icon { width: 10px; height: 10px; border-inline: 2px solid currentColor; }
 .motion-button.is-paused .motion-icon {
@@ -175,7 +178,10 @@ canvas:focus-visible { outline-offset: -2px; }
 .swatch:hover { background-color: rgba(var(--ink), .19); }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (pointer: coarse) { .keys { display: none; } }
+@media (pointer: coarse) {
+  .mouse-zoom { display: none; }
+  .touch-zoom { display: inline; }
+}
 @media (max-width: 420px) { .tools { justify-content: center; } }
 @media (max-width: 350px) {
   body { padding: 9px; }

@@ -25,7 +25,7 @@ function smooth(min, max, value) {
   return t * t * (3 - 2 * t);
 }
 
-function makeScene() {
+function makeScene(arrangement = "lilies") {
   const points = [];
   const strands = [];
   let seed = 31121581;
@@ -126,6 +126,48 @@ function makeScene() {
     }
   }
 
+  function tulip(center, axis, length, rotation, material) {
+    const frame = basis(center, axis);
+    for (let petalIndex = 0; petalIndex < 6; petalIndex++) {
+      const angle = rotation + petalIndex * turn / 6;
+      const outer = petalIndex % 2 === 0;
+      const height = length * (outer ? 1 : .94) * range(.93, 1.07);
+      const flare = range(.34, .47);
+
+      function position(t, side) {
+        const outline = Math.sin(Math.PI * t) ** .44;
+        const sweep = angle + side * .84 * outline + .13 * t ** 2;
+        const radius = length * (.055 + flare * Math.sin(t * 2.16) + .06 * t ** 5
+          + (outer ? .03 : 0) * t - .094 * side ** 2 * outline);
+        const rise = height * (t - .10 * side ** 2 * outline);
+        return frame(radius * Math.cos(sweep), radius * Math.sin(sweep), rise);
+      }
+
+      for (let i = 0; i < 5600; i++) {
+        const t = range(.001, .999);
+        const side = range(-1, 1);
+        if (random() > .3 + .7 * Math.sin(t * Math.PI) ** .4) continue;
+        const p = position(t, side);
+        const normal = unit(cross(subtract(position(t, side + .003), p), subtract(position(t + .001, side), p)));
+        const rim = .68 * smooth(.55, 1, Math.abs(side)) + .34 * smooth(.58, 1, t);
+        const base = .48 * (1 - smooth(.01, .38, t));
+        const fiber = .13 * Math.cos(side * 18 + t * 2.7) ** 8;
+        const illumination = Math.max(0, dot(normal, light), normal[2] * .65);
+        const shade = (.52 + .48 * illumination + fiber) * range(.71, 1.3);
+        const size = random() > .992 ? 1.73 : range(.55, 1.12);
+        put(points, p, [rim, base], shade, size, material);
+      }
+
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < 18; i++) {
+          const t = .47 + i * .028;
+          put(strands, position(t, side), [.91, 0], .54, 1, material);
+          put(strands, position(t + .025, side), [.91, 0], .40, 1, material);
+        }
+      }
+    }
+  }
+
   function stem(start, handleA, handleB, end, thickness) {
     for (let i = 0; i < 3100; i++) {
       const t = random();
@@ -198,30 +240,55 @@ function makeScene() {
     curve((t, v) => [.105 * v, .105 * Math.sin(t * turn), .17 + .06 * Math.cos(t * turn)], 1750);
   }
 
+  function addLilies(root) {
+    const large = [.63, .42, .23];
+    const small = [-.91, -.46, .24];
+    const high = [-.77, .96, -.15];
+    const tallBud = [.19, 1.43, -.51];
+    const sideBud = [1.29, -.83, -.27];
+
+    stem(root, [.40, -1.62, -.29], [.48, .11, -.11], large, .037);
+    stem(root, [-.09, -1.48, -.12], [-.62, -.72, -.03], small, .031);
+    stem(root, [.32, -1.24, -.42], [-.52, .44, -.43], high, .034);
+    stem([.18, -1.94, -.24], [.29, -.56, -.29], [.03, .55, -.36], tallBud, .027);
+    stem([.22, -1.89, -.26], [.72, -1.64, -.28], [1.19, -1.36, -.31], sideBud, .028);
+
+    leaf([.24, -1.57, -.17], [-1.20, -1.67, .14], .17, .14);
+    leaf([.24, -1.40, -.24], [1.51, -1.25, .04], .14, .13);
+    leaf([.30, -.80, -.24], [1.32, -.32, -.31], .11, -.16);
+    leaf([-.35, .23, -.31], [-1.64, .50, -.32], .12, .12);
+    leaf([.38, -1.15, -.21], [.77, -.50, -.48], .10, -.11);
+
+    bud(tallBud, [-.13, .93, .10], .73);
+    bud(sideBud, [.47, .79, .13], .67);
+    flower(high, [-.32, .40, 1], .92, .58, 6800, 4);
+    flower(large, [.22, .25, 1], 1.25, .38, 10800, 0);
+    flower(small, [-.34, .09, 1], 1.03, .68, 7400, 5);
+  }
+
+  function addTulips(root) {
+    const blooms = [
+      { base: [-.96, .55, -.11], axis: [-.43, .80, .31], length: 1.05, rotation: .32, material: 5 },
+      { base: [.02, 1.06, -.34], axis: [.02, .92, .37], length: 1.10, rotation: .7, material: 4 },
+      { base: [.98, .55, -.04], axis: [.43, .83, .34], length: 1.04, rotation: .14, material: 0 },
+      { base: [-.54, -.19, .33], axis: [-.28, .76, .58], length: .99, rotation: .59, material: 0 },
+      { base: [.46, -.36, .35], axis: [.30, .71, .54], length: .99, rotation: .28, material: 5 },
+    ];
+    for (const { base, axis, length, rotation, material } of blooms) {
+      stem(root, [.22, -1.5, -.16], [base[0] * .57, base[1] - .61, base[2] - .14], base, .032);
+      tulip(base, axis, length, rotation, material);
+    }
+
+    leaf([.12, -1.72, -.21], [-1.55, -.23, -.22], .23, -.27);
+    leaf([.23, -1.68, -.23], [1.58, -.2, -.19], .24, .25);
+    leaf([-.22, -1.07, -.13], [-1.06, .75, -.41], .17, .2);
+    leaf([.26, -1.15, -.15], [1.15, .77, -.37], .15, -.24);
+    leaf([.16, -1.66, .17], [-.70, -.62, .26], .16, .16);
+  }
+
   const root = [.13, -2.23, -.18];
-  const large = [.63, .42, .23];
-  const small = [-.91, -.46, .24];
-  const high = [-.77, .96, -.15];
-  const tallBud = [.19, 1.43, -.51];
-  const sideBud = [1.29, -.83, -.27];
-
-  stem(root, [.40, -1.62, -.29], [.48, .11, -.11], large, .037);
-  stem(root, [-.09, -1.48, -.12], [-.62, -.72, -.03], small, .031);
-  stem(root, [.32, -1.24, -.42], [-.52, .44, -.43], high, .034);
-  stem([.18, -1.94, -.24], [.29, -.56, -.29], [.03, .55, -.36], tallBud, .027);
-  stem([.22, -1.89, -.26], [.72, -1.64, -.28], [1.19, -1.36, -.31], sideBud, .028);
-
-  leaf([.24, -1.57, -.17], [-1.20, -1.67, .14], .17, .14);
-  leaf([.24, -1.40, -.24], [1.51, -1.25, .04], .14, .13);
-  leaf([.30, -.80, -.24], [1.32, -.32, -.31], .11, -.16);
-  leaf([-.35, .23, -.31], [-1.64, .50, -.32], .12, .12);
-  leaf([.38, -1.15, -.21], [.77, -.50, -.48], .10, -.11);
-
-  bud(tallBud, [-.13, .93, .10], .73);
-  bud(sideBud, [.47, .79, .13], .67);
-  flower(high, [-.32, .40, 1], .92, .58, 6800, 4);
-  flower(large, [.22, .25, 1], 1.25, .38, 10800, 0);
-  flower(small, [-.34, .09, 1], 1.03, .68, 7400, 5);
+  if (arrangement === "tulips") addTulips(root);
+  else addLilies(root);
   addRibbon([.23, -1.71, -.03]);
 
   // Loose grains and long exposure streaks float behind the botanical specimen.
@@ -249,7 +316,7 @@ const vertex = `
   uniform vec3 petalColor, edgeColor, throatColor, leafColor, pollenColor, dustColor;
   uniform vec3 lavender, lavenderEdge, rose, roseEdge, ribbonEdge, ribbonShade;
   uniform vec2 fit, angles;
-  uniform float time, pixelScale;
+  uniform float time, pixelScale, zoom;
   uniform mediump float trails;
   varying mediump vec4 color;
 
@@ -267,8 +334,8 @@ const vertex = `
     p = vec3(cy * p.x + sy * p.z, p.y, cy * p.z - sy * p.x);
     p = vec3(p.x, cx * p.y - sx * p.z, sx * p.y + cx * p.z);
     float depth = 1.0 - p.z * .11;
-    gl_Position = vec4(p.xy * fit, -p.z * .24, depth);
-    gl_PointSize = max(1.0, grain.y * pixelScale / depth);
+    gl_Position = vec4(p.xy * fit * zoom, -p.z * .24, depth);
+    gl_PointSize = max(1.0, grain.y * pixelScale * sqrt(zoom) / depth);
 
     vec3 tint = mix(petalColor, edgeColor, clamp(pigment.x, 0.0, 1.0));
     tint = mix(tint, throatColor, pigment.y * .9);
@@ -319,16 +386,15 @@ function makeRenderer(canvas, gl, scene) {
   const program = compileProgram(gl);
   const colors = ["petalColor", "edgeColor", "throatColor", "leafColor", "pollenColor", "dustColor",
     "lavender", "lavenderEdge", "rose", "roseEdge", "ribbonEdge", "ribbonShade"];
-  const uniform = Object.fromEntries([...colors, "fit", "angles", "time", "pixelScale", "trails"]
+  const uniform = Object.fromEntries([...colors, "fit", "angles", "time", "pixelScale", "zoom", "trails"]
     .map(key => [key, gl.getUniformLocation(program, key)]));
   const attributes = [["position", 3, 0], ["pigment", 2, 12], ["grain", 3, 20]]
     .map(([name, size, offset]) => [gl.getAttribLocation(program, name), size, offset]);
 
-  function upload(vertices) {
-    const buffer = gl.createBuffer();
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  function upload(mesh, vertices) {
+    gl.bindBuffer(gl.ARRAY_BUFFER, mesh.buffer);
     gl.bufferData(gl.ARRAY_BUFFER, vertices, gl.STATIC_DRAW);
-    return { buffer, count: vertices.length / 8 };
+    mesh.count = vertices.length / 8;
   }
   function draw({ buffer, count }, mode) {
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -339,8 +405,13 @@ function makeRenderer(canvas, gl, scene) {
     gl.drawArrays(mode, 0, count);
   }
 
-  const points = upload(scene.points);
-  const strands = upload(scene.strands);
+  const points = { buffer: gl.createBuffer(), count: 0 };
+  const strands = { buffer: gl.createBuffer(), count: 0 };
+  function setScene(data) {
+    upload(points, data.points);
+    upload(strands, data.strands);
+  }
+  setScene(scene);
   gl.useProgram(program);
   gl.clearColor(0, 0, 0, 0);
   gl.enable(gl.DEPTH_TEST);
@@ -349,6 +420,7 @@ function makeRenderer(canvas, gl, scene) {
   gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
   return {
+    setScene,
     resize(width, height, ratio) {
       gl.viewport(0, 0, canvas.width, canvas.height);
       const scale = Math.min(width / 4.8, height / 4.79);
@@ -358,11 +430,12 @@ function makeRenderer(canvas, gl, scene) {
     palette(name = "rose") {
       bouquetPalettes[name].forEach((hex, index) => gl.uniform3fv(uniform[colors[index]], pixelColor(hex)));
     },
-    render(time, pitch, yaw, showTrails) {
+    render(time, pitch, yaw, showTrails, zoom = 1) {
       gl.depthMask(true);
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       gl.uniform1f(uniform.time, time);
       gl.uniform2f(uniform.angles, pitch, yaw);
+      gl.uniform1f(uniform.zoom, zoom);
       gl.uniform1f(uniform.trails, 0);
       draw(points, gl.POINTS);
       if (showTrails) {

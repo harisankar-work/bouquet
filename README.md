@@ -1,6 +1,6 @@
 # Flowers for You
 
-An interactive digital bouquet of lilies drawn from thousands of moving points of light. Built with HTML, CSS, and JavaScript, with procedural geometry rendered in WebGL.
+An interactive digital flower card with lily and tulip bouquets drawn from thousands of moving points of light. Built with HTML, CSS, and JavaScript, with procedural geometry rendered in WebGL.
 
 **[Open the live bouquet](https://flowers-for-you-lilies.vercel.app/)**
 
@@ -10,7 +10,9 @@ An interactive digital bouquet of lilies drawn from thousands of moving points o
 
 | Action | Control |
 | --- | --- |
+| Change flowers | Select **Lilies** or **Tulips**. |
 | Rotate the bouquet | Drag with a mouse or finger. Use the arrow keys when the bouquet is focused. |
+| Zoom | Scroll over the bouquet, pinch with two fingers, or press **+** or **−** when the bouquet is focused. |
 | Reset the view | Double-click the bouquet or press **Home** while it is focused. |
 | Pause or resume motion | Select **Pause / Play** or press **Space**. |
 | Toggle light streaks | Select **Trails**. |
@@ -47,5 +49,6 @@ Import this repository into Vercel with the **Other** framework preset. Serve th
 
 ## Credits
 
-- Generative artwork inspired by Kenzamn’s Lily study. [Original project](https://github.com/Kenzamn/lily)
+- The point-cloud artwork draws inspiration from Kenzamn’s Lily study. [Original project](https://github.com/Kenzamn/lily)
+- The tulip arrangement and zoom controls draw inspiration from cloneyou’s botanical point-line studies. [Botanical reference](https://github.com/cloneyou/ulip-point-lines)
 - Typography uses Instrument Serif under the SIL Open Font License. [Font license](assets/OFL.txt)

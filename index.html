@@ -8,7 +8,7 @@
   <meta name="description" content="A little bouquet of light, just for you.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Flowers for you">
-  <meta property="og:description" content="An interactive bouquet of lilies.">
+  <meta property="og:description" content="Interactive bouquets of lilies and tulips drawn in points of light.">
   <title>Flowers for you</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="card.css">
@@ -30,10 +30,16 @@
     </figure>
 
     <div class="interaction" hidden>
-      <p class="hint" id="rotation-hint">
-        Drag to rotate<span class="keys"> · <kbd>Space</kbd> to pause</span>
-        <span class="sr-only">. With the bouquet focused, the arrow keys rotate and Home resets the view.</span>
-      </p>
+      <div class="view-options">
+        <div class="arrangements" role="group" aria-label="Flower arrangement">
+          <button type="button" data-arrangement="lilies" aria-pressed="true">Lilies</button>
+          <button type="button" data-arrangement="tulips" aria-pressed="false">Tulips</button>
+        </div>
+        <p class="hint" id="rotation-hint">
+          Drag to rotate<span class="mouse-zoom"> · Scroll to zoom</span><span class="touch-zoom"> · Pinch to zoom</span>
+          <span class="sr-only">. With the bouquet focused, the arrow keys rotate, plus and minus zoom, and Home resets the view.</span>
+        </p>
+      </div>
       <div class="tools" role="group" aria-label="Bouquet controls">
         <div class="motion">
           <button class="motion-button" type="button" aria-label="Pause motion" aria-keyshortcuts="Space">
